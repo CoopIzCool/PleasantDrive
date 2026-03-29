@@ -7,6 +7,7 @@ using System.Linq;
 using Unity.Mathematics;
 using Unity.Splines.Examples;
 using UnityEngine;
+using UnityEngine.Experimental.Rendering;
 using UnityEngine.Splines;
 
 
@@ -20,7 +21,9 @@ public enum RoadBiomeType
 {
     Flat,
     Incline,
-    Decline
+    Decline,
+    LeftTurn,
+    RightTurn
 }
 public class ChunkSpawning : MonoBehaviour
 {
@@ -51,6 +54,9 @@ public class ChunkSpawning : MonoBehaviour
     private float yRandomSeed;
     private RoadBiomeType currentBiomeType = RoadBiomeType.Flat;
     float biomeSteak = 0.0f;
+    private static int CHUNKSTOBEGENERATEDBEFORENEXTTURN = 10;
+    private int turnBuffer = 0;
+    private int turnStreak = 0;
     #endregion RNG
     #endregion Splines
     #endregion Fields
@@ -123,6 +129,10 @@ public class ChunkSpawning : MonoBehaviour
         
         //Step 1: get random chunk with terrain
         currentRoadChunk.chunkObject = Instantiate(GetChunkPrefab());
+        //if(lastGameObjectSpawnedInQueue != null)
+        //{
+        //    currentRoadChunk.chunkObject.transform.forward = lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.forward;
+        //}
         currentRoadChunk.totalKnotNum = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().splineKnots;
 
         //Step 2: add random levels of z variance. NEED (occasionally Add y variance)
@@ -168,12 +178,14 @@ public class ChunkSpawning : MonoBehaviour
                 Vector3 newOffset = new Vector3(0f, 0, gausianValue);
                 //Update Z Offset to this plus next value and then reset it to next chunk
                 lastZOffset += newOffset;
-                currentRoadChunk.chunkObject.transform.position = (lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.position + lastZOffset);
+                currentRoadChunk.chunkObject.transform.position = (lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.position);// + lastZOffset);
+                currentRoadChunk.chunkObject.transform.rotation = Quaternion.LookRotation(lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.forward);
                 lastZOffset = newOffset;
             }
         }
         else
         {
+
             currentRoadChunk.chunkObject.transform.position = Vector3.zero;
         }
     }
@@ -202,7 +214,7 @@ public class ChunkSpawning : MonoBehaviour
         if (lastGameObjectSpawnedInQueue != null && zOffset < ROADOFFSETTHRESHOLD)
         {
             Vector3 currentChunkPos = chunkObject.transform.position;
-            chunkObject.transform.position = new Vector3(currentChunkPos.x, currentChunkPos.y, lastGameObjectSpawnedInQueue.transform.position.z);
+            //chunkObject.transform.position = new Vector3(currentChunkPos.x, currentChunkPos.y, lastGameObjectSpawnedInQueue.transform.position.z);
         }
         lastGameObjectSpawnedInQueue = chunkObject;
     }
@@ -222,6 +234,13 @@ public class ChunkSpawning : MonoBehaviour
 
     private void AddEndSplineKnotAndEnqueue(RoadChunkHolder currentRoadChunk)
     {
+        for(int i = 0; i <  currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints.Length; i++)
+        {
+            Vector3 spawnedRoadChunkMidPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].position;
+            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.6f, 0));
+            currentRoadChunk.totalKnotNum += 1;
+        }
+
         Vector3 spawnedRoadChunkEndPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.position;
         AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.6f, 0));
         //currentRoadChunk.totalKnotNum += 1;
@@ -246,7 +265,9 @@ public class ChunkSpawning : MonoBehaviour
     private GameObject GetChunkPrefab()
     {
         float perlinSample = Mathf.PerlinNoise(xRandomSeed, yRandomSeed);
+        float turnSample = Mathf.PerlinNoise(xRandomSeed * -1.0f, yRandomSeed * -1.0f);
         xRandomSeed+= 1.0f;
+        turnBuffer--;
         switch (currentBiomeType)
         {
             case RoadBiomeType.Flat:
@@ -257,15 +278,31 @@ public class ChunkSpawning : MonoBehaviour
                         currentBiomeType = RoadBiomeType.Decline;
 
                         biomeSteak = 0.98f;
-                        return chunkPrefabs[2];
+                        return chunkPrefabs[1];
                     }
                     else if (perlinSample >= 0.9f)
                     {
                         print("Going high");
                         currentBiomeType = RoadBiomeType.Incline;
                         biomeSteak = 0.98f;
-                        return chunkPrefabs[1];
+                        return chunkPrefabs[2];
                     }
+                    //Turn only if its been an amount of turns and we dont have the road turning in on itself (turn steak) End goal is to encourage turns but only those that keep the road healthy
+                    else if(turnSample >= 0.7f && turnBuffer <= 0 && turnStreak > -2)
+                    {
+                        print("Turning Left");
+                        currentBiomeType = RoadBiomeType.LeftTurn;
+                        turnStreak--;
+                        return chunkPrefabs[3];
+                    }
+                    else if (turnSample <= 0.3f && turnBuffer <= 0 && turnStreak < 2)
+                    {
+                        print("Turning Right");
+                        currentBiomeType = RoadBiomeType.RightTurn;
+                        turnStreak++;
+                        return chunkPrefabs[4];
+                    }
+
                     return chunkPrefabs[0];
                 }
                 
@@ -298,7 +335,22 @@ public class ChunkSpawning : MonoBehaviour
                         return chunkPrefabs[0];
                     }
                 }
-                
+
+                //Add more logic for turning when needed
+            case RoadBiomeType.LeftTurn:
+                {
+                    currentBiomeType = RoadBiomeType.Flat;
+                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN;
+                    return chunkPrefabs[0];
+                }
+
+            case RoadBiomeType.RightTurn:
+                {
+                    currentBiomeType = RoadBiomeType.Flat;
+                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN;
+                    return chunkPrefabs[0];
+                }
+
             default:
                 {
                     return chunkPrefabs[0];

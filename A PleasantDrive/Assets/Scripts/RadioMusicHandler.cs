@@ -14,8 +14,8 @@ public class RadioMusicHandler : MonoBehaviour
     // Start is called before the first frame update
     IEnumerator Start()
     {
-        
-        for(int i = 0; i < radioStations.Length; i++)
+        yield return new WaitForEndOfFrame();
+        for (int i = 0; i < radioStations.Length; i++)
         {
             radioStations[i].SetAudioSourceAudio(0.0f);
         }

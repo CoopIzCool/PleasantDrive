@@ -5,6 +5,7 @@ using UnityEngine;
 public class RoadChunkData: MonoBehaviour
 {
     public Transform startPoint;
+    public Transform[] midPoints;
     public Transform endPoint;
     public int splineKnots;
     private ChunkSpawning chunkManager;

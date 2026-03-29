@@ -603,8 +603,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   serializedAudioList:
-  - {fileID: 8300000, guid: 7f806a2fae14428499b178677c0fb651, type: 3}
   - {fileID: 8300000, guid: 5c59d11f2de09ad409bcaba89f93ca2b, type: 3}
+  - {fileID: 8300000, guid: 7f806a2fae14428499b178677c0fb651, type: 3}
 --- !u!1 &1062421589
 GameObject:
   m_ObjectHideFlags: 0
@@ -943,11 +943,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4367f7b503b58a1469db9823ab59ef57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chunkCount: 20
+  chunkCount: 200
   chunkPrefabs:
   - {fileID: 7817372815903985251, guid: cab98b39be2e2dc458e3b7ac4c693da2, type: 3}
   - {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}
   - {fileID: 7817372815903985251, guid: adb13924ade415e439516a9b259f2ade, type: 3}
+  - {fileID: 7817372815903985251, guid: b42e817b6bec73f4192929b408dd9dd1, type: 3}
+  - {fileID: 7817372815903985251, guid: f8e0c9d288202434f874df5db0e272d8, type: 3}
   chunkFather: {fileID: 1813273183}
   roadThickness: 10
 --- !u!1 &1596743298
