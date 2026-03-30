@@ -25,18 +25,18 @@ public enum RoadBiomeType
     LeftTurn,
     RightTurn
 }
-public class ChunkSpawning : MonoBehaviour
+public class ChunkSpawnManager : MonoBehaviour
 {
     #region Fields
 
     [Header("Chunks")]
     [SerializeField] private int chunkCount;
 
-    [SerializeField] private GameObject[] chunkPrefabs;
     [SerializeField] private Transform chunkFather;
     private Queue<RoadChunkHolder> currentChunkQueue;
     private GameObject lastGameObjectSpawnedInQueue;
     private Vector3 lastZOffset = Vector3.zero;
+    private ChunkPrefabBank prefabBank;
 
 
     #region Splines
@@ -64,6 +64,7 @@ public class ChunkSpawning : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
+        prefabBank = GetComponent<ChunkPrefabBank>();
         SetUpRNG();
         SetUpRoad();
         
@@ -273,20 +274,20 @@ public class ChunkSpawning : MonoBehaviour
         {
             case RoadBiomeType.Flat:
                 {
-                    if (perlinSample <= 0.15f)
+                    if (perlinSample <= 0.125f)
                     {
                         print("Going low");
                         currentBiomeType = RoadBiomeType.Decline;
 
                         biomeSteak = 0.98f;
-                        return chunkPrefabs[1];
+                        return prefabBank.GetChunkByType(ChunkTypes.Decline);
                     }
-                    else if (perlinSample >= 0.65f)
+                    else if (perlinSample >= 0.875f)
                     {
                         print("Going high");
                         currentBiomeType = RoadBiomeType.Incline;
                         biomeSteak = 0.98f;
-                        return chunkPrefabs[2];
+                        return prefabBank.GetChunkByType(ChunkTypes.Incline);
                     }
                     //Turn only if its been an amount of turns and we dont have the road turning in on itself (turn steak) End goal is to encourage turns but only those that keep the road healthy
                     else if(turnSample >= 0.75f && turnBuffer <= 0 && turnStreak > -1)
@@ -294,17 +295,17 @@ public class ChunkSpawning : MonoBehaviour
                         print("Turning Left");
                         currentBiomeType = RoadBiomeType.LeftTurn;
                         turnStreak--;
-                        return chunkPrefabs[3];
+                        return prefabBank.GetChunkByType(ChunkTypes.LeftTurn);
                     }
                     else if (turnSample <= 0.25f && turnBuffer <= 0 && turnStreak < 1)
                     {
                         print("Turning Right");
                         currentBiomeType = RoadBiomeType.RightTurn;
                         turnStreak++;
-                        return chunkPrefabs[4];
+                        return prefabBank.GetChunkByType(ChunkTypes.RightTurn);
                     }
 
-                    return chunkPrefabs[0];
+                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
                 
             case RoadBiomeType.Incline:
@@ -312,13 +313,13 @@ public class ChunkSpawning : MonoBehaviour
                     if(perlinSample <= biomeSteak)
                     {
                         biomeSteak *= UnityEngine.Random.Range(0.94f, 0.98f); 
-                        return chunkPrefabs[2];
+                        return prefabBank.GetMostRecentlyUsedChunkVariant();
                     }
                     else
                     {
                         biomeSteak = 0.0f;
                         currentBiomeType = RoadBiomeType.Flat;
-                        return chunkPrefabs[0];
+                        return prefabBank.GetChunkByType(ChunkTypes.Flat);
                     }
                 }
                 
@@ -327,13 +328,13 @@ public class ChunkSpawning : MonoBehaviour
                     if (perlinSample <= biomeSteak)
                     {
                         biomeSteak *= UnityEngine.Random.Range(0.94f, 0.98f);
-                        return chunkPrefabs[1];
+                        return prefabBank.GetMostRecentlyUsedChunkVariant();
                     }
                     else
                     {
                         biomeSteak = 0.0f;
                         currentBiomeType = RoadBiomeType.Flat;
-                        return chunkPrefabs[0];
+                        return prefabBank.GetChunkByType(ChunkTypes.Flat);
                     }
                 }
 
@@ -342,19 +343,19 @@ public class ChunkSpawning : MonoBehaviour
                 {
                     currentBiomeType = RoadBiomeType.Flat;
                     turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN + Mathf.Max(0, TURNDISCOURAGE - turnBuffer);
-                    return chunkPrefabs[0];
+                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
 
             case RoadBiomeType.RightTurn:
                 {
                     currentBiomeType = RoadBiomeType.Flat;
                     turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN + Mathf.Max(0, TURNDISCOURAGE - turnBuffer);
-                    return chunkPrefabs[0];
+                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
 
             default:
                 {
-                    return chunkPrefabs[0];
+                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
         }  
     }

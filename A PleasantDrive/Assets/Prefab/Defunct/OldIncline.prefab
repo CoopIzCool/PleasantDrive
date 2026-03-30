@@ -18,7 +18,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &545553986744210344
 Transform:
   m_ObjectHideFlags: 0
@@ -129,12 +129,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5766565047064043724}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1, y: 0.738, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.5634024, z: 0}
+  m_LocalScale: {x: 8.333334, y: 0.523122, z: 58.82352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 300565967732970005}
+  m_Father: {fileID: 6762969019606815672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &6721342252790786308
 GameObject:
@@ -161,11 +161,11 @@ Transform:
   m_GameObject: {fileID: 6721342252790786308}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalPosition: {x: 8.333334, y: 0.18309268, z: 0}
+  m_LocalScale: {x: 8.333334, y: 0.523122, z: 58.82352}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 300565967732970005}
+  m_Father: {fileID: 6762969019606815672}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7817372815903985251
 GameObject:
@@ -179,7 +179,7 @@ GameObject:
   - component: {fileID: 6915417246527835438}
   - component: {fileID: 6441309274868992349}
   m_Layer: 0
-  m_Name: RoadRampIncline
+  m_Name: OldIncline
   m_TagString: Untagged
   m_Icon: {fileID: -964228994112308473, guid: 0000000000000000d000000000000000, type: 0}
   m_NavMeshLayer: 0
@@ -193,17 +193,15 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7817372815903985251}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 2, y: 0, z: 0}
   m_LocalScale: {x: 8, y: 1, z: 60}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 6762969019606815672}
-  - {fileID: 8900444058394367179}
-  - {fileID: 2426334910328093096}
   - {fileID: 545553986744210344}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!114 &6915417246527835438
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -255,11 +253,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 861464195657483133, guid: 539045689164b1a4daa45204e8581659, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 861464195657483133, guid: 539045689164b1a4daa45204e8581659, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.14
+      value: 0.6
       objectReference: {fileID: 0}
     - target: {fileID: 861464195657483133, guid: 539045689164b1a4daa45204e8581659, type: 3}
       propertyPath: m_LocalPosition.z
@@ -703,7 +701,13 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 861464195657483133, guid: 539045689164b1a4daa45204e8581659, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8900444058394367179}
+    - targetCorrespondingSourceObject: {fileID: 861464195657483133, guid: 539045689164b1a4daa45204e8581659, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2426334910328093096}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 539045689164b1a4daa45204e8581659, type: 3}
 --- !u!4 &6762969019606815672 stripped
