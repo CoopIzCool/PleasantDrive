@@ -232,7 +232,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   distanceTimeToCheck: 0.5
-  distanceCutOff: 1000
+  distanceCutOff: 50000
   outOfBoundsEvent:
     m_PersistentCalls:
       m_Calls: []

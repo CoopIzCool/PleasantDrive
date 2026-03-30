@@ -943,7 +943,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4367f7b503b58a1469db9823ab59ef57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chunkCount: 200
+  chunkCount: 500
   chunkPrefabs:
   - {fileID: 7817372815903985251, guid: cab98b39be2e2dc458e3b7ac4c693da2, type: 3}
   - {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}

@@ -54,7 +54,8 @@ public class ChunkSpawning : MonoBehaviour
     private float yRandomSeed;
     private RoadBiomeType currentBiomeType = RoadBiomeType.Flat;
     float biomeSteak = 0.0f;
-    private static int CHUNKSTOBEGENERATEDBEFORENEXTTURN = 10;
+    private static int CHUNKSTOBEGENERATEDBEFORENEXTTURN = 15;
+    private static int TURNDISCOURAGE = 10;
     private int turnBuffer = 0;
     private int turnStreak = 0;
     #endregion RNG
@@ -272,7 +273,7 @@ public class ChunkSpawning : MonoBehaviour
         {
             case RoadBiomeType.Flat:
                 {
-                    if (perlinSample <= 0.1f)
+                    if (perlinSample <= 0.15f)
                     {
                         print("Going low");
                         currentBiomeType = RoadBiomeType.Decline;
@@ -280,7 +281,7 @@ public class ChunkSpawning : MonoBehaviour
                         biomeSteak = 0.98f;
                         return chunkPrefabs[1];
                     }
-                    else if (perlinSample >= 0.9f)
+                    else if (perlinSample >= 0.65f)
                     {
                         print("Going high");
                         currentBiomeType = RoadBiomeType.Incline;
@@ -288,14 +289,14 @@ public class ChunkSpawning : MonoBehaviour
                         return chunkPrefabs[2];
                     }
                     //Turn only if its been an amount of turns and we dont have the road turning in on itself (turn steak) End goal is to encourage turns but only those that keep the road healthy
-                    else if(turnSample >= 0.7f && turnBuffer <= 0 && turnStreak > -2)
+                    else if(turnSample >= 0.75f && turnBuffer <= 0 && turnStreak > -1)
                     {
                         print("Turning Left");
                         currentBiomeType = RoadBiomeType.LeftTurn;
                         turnStreak--;
                         return chunkPrefabs[3];
                     }
-                    else if (turnSample <= 0.3f && turnBuffer <= 0 && turnStreak < 2)
+                    else if (turnSample <= 0.25f && turnBuffer <= 0 && turnStreak < 1)
                     {
                         print("Turning Right");
                         currentBiomeType = RoadBiomeType.RightTurn;
@@ -340,14 +341,14 @@ public class ChunkSpawning : MonoBehaviour
             case RoadBiomeType.LeftTurn:
                 {
                     currentBiomeType = RoadBiomeType.Flat;
-                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN;
+                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN + Mathf.Max(0, TURNDISCOURAGE - turnBuffer);
                     return chunkPrefabs[0];
                 }
 
             case RoadBiomeType.RightTurn:
                 {
                     currentBiomeType = RoadBiomeType.Flat;
-                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN;
+                    turnBuffer = CHUNKSTOBEGENERATEDBEFORENEXTTURN + Mathf.Max(0, TURNDISCOURAGE - turnBuffer);
                     return chunkPrefabs[0];
                 }
 
