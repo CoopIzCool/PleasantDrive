@@ -290,14 +290,14 @@ public class ChunkSpawnManager : MonoBehaviour
                         return prefabBank.GetChunkByType(ChunkTypes.Incline);
                     }
                     //Turn only if its been an amount of turns and we dont have the road turning in on itself (turn steak) End goal is to encourage turns but only those that keep the road healthy
-                    else if(turnSample >= 0.75f && turnBuffer <= 0 && turnStreak > -1)
+                    else if(turnSample >= 0.1f && turnBuffer <= 0 && turnStreak > -1)
                     {
                         print("Turning Left");
                         currentBiomeType = RoadBiomeType.LeftTurn;
                         turnStreak--;
                         return prefabBank.GetChunkByType(ChunkTypes.LeftTurn);
                     }
-                    else if (turnSample <= 0.25f && turnBuffer <= 0 && turnStreak < 1)
+                    else if (turnSample <= 0.9f && turnBuffer <= 0 && turnStreak < 1)
                     {
                         print("Turning Right");
                         currentBiomeType = RoadBiomeType.RightTurn;

@@ -961,17 +961,32 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   chunkTypes:
   - chunkVariants:
-    - {fileID: 7817372815903985251, guid: cab98b39be2e2dc458e3b7ac4c693da2, type: 3}
+    - chunkPrefab: {fileID: 7817372815903985251, guid: cab98b39be2e2dc458e3b7ac4c693da2, type: 3}
+      weightedChance: 1
   - chunkVariants:
-    - {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}
-    - {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}
+    - chunkPrefab: {fileID: 7817372815903985251, guid: e26635f02ce55794582adbde8e3b8713, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 9ea8500450539ee4e84c1d4a6af53086, type: 3}
+      weightedChance: 1
   - chunkVariants:
-    - {fileID: 7817372815903985251, guid: a5aae12e96f26134cabb1566b8846b3f, type: 3}
-    - {fileID: 7817372815903985251, guid: a5aae12e96f26134cabb1566b8846b3f, type: 3}
+    - chunkPrefab: {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: a5aae12e96f26134cabb1566b8846b3f, type: 3}
+      weightedChance: 1
   - chunkVariants:
-    - {fileID: 7817372815903985251, guid: b42e817b6bec73f4192929b408dd9dd1, type: 3}
+    - chunkPrefab: {fileID: 7817372815903985251, guid: b42e817b6bec73f4192929b408dd9dd1, type: 3}
+      weightedChance: 6
+    - chunkPrefab: {fileID: 7817372815903985251, guid: adfd6c1c867a5ee4aa48877058489a2c, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 0c3a576c781a4ba4f95aacd6e52a5815, type: 3}
+      weightedChance: 1
   - chunkVariants:
-    - {fileID: 7817372815903985251, guid: f8e0c9d288202434f874df5db0e272d8, type: 3}
+    - chunkPrefab: {fileID: 7817372815903985251, guid: f8e0c9d288202434f874df5db0e272d8, type: 3}
+      weightedChance: 6
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 91af1bf49ae97124b83a26d462e86bbc, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: dc5db514d80c52d4bbb23a94a3977688, type: 3}
+      weightedChance: 1
 --- !u!1 &1596743298
 GameObject:
   m_ObjectHideFlags: 0

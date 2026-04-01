@@ -16,7 +16,14 @@ public enum ChunkTypes
 [System.Serializable]
 public struct TypeBank
 {
-    public GameObject[] chunkVariants;
+    public WeightedType[] chunkVariants;
+}
+
+[System.Serializable]
+public struct WeightedType
+{
+    public GameObject chunkPrefab;
+    public int weightedChance;
 }
 
 public class ChunkPrefabBank : MonoBehaviour
@@ -29,14 +36,46 @@ public class ChunkPrefabBank : MonoBehaviour
     public GameObject GetChunkByType(ChunkTypes type)
     {
         float randomValue = Random.value;
-        int variantCount = chunkTypes[(int)type].chunkVariants.Length;
+        //int variantCount = chunkTypes[(int)type].chunkVariants.Length;
+        TypeBank bankToPullFrom = chunkTypes[(int)type];
 
-        lastUsedChunk = chunkTypes[(int)type].chunkVariants[(int)(randomValue * variantCount)];
+        int selectedWeight = (int)(Random.value * GetFullWeightPerType(bankToPullFrom));
+        lastUsedChunk = GetRandomChunkByWeight(bankToPullFrom, selectedWeight);
         return lastUsedChunk;
     }
 
     public GameObject GetMostRecentlyUsedChunkVariant()
     {
         return lastUsedChunk;
+    }
+
+    private int GetFullWeightPerType(TypeBank typeBank)
+    {
+        int fullWeight = 0; 
+        for (int i = 0; i < typeBank.chunkVariants.Length; i++)
+        {
+            fullWeight += typeBank.chunkVariants[i].weightedChance;
+        }
+        return fullWeight;
+    }
+
+    private GameObject GetRandomChunkByWeight(TypeBank typeBank, int selectedWeight)
+    {
+        if(selectedWeight < 0 || selectedWeight > GetFullWeightPerType(typeBank))
+        {
+            print("Uh oh selected weight was " + selectedWeight + " in a weight of" + GetFullWeightPerType(typeBank));
+            return null;
+        }
+        int weightThreshhold = 0;
+        for (int i = 0; i < typeBank.chunkVariants.Length; i++)
+        {
+            weightThreshhold += typeBank.chunkVariants[i].weightedChance;
+            if(weightThreshhold >= selectedWeight)
+            {
+                print("Sending element " + i);
+                return typeBank.chunkVariants[i].chunkPrefab;
+            }
+        }
+        return typeBank.chunkVariants[typeBank.chunkVariants.Length - 1].chunkPrefab;
     }
 }
