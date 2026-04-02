@@ -305,7 +305,7 @@ public class ChunkSpawnManager : MonoBehaviour
                         return prefabBank.GetChunkByType(ChunkTypes.RightTurn);
                     }
 
-                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
+                    return prefabBank.GetChunkByType(ChunkTypes.RightTurn);
                 }
                 
             case RoadBiomeType.Incline:

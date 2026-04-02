@@ -944,7 +944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c513ab464b1ef0142ab00651baf94dbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chunkCount: 500
+  chunkCount: 100
   chunkFather: {fileID: 1813273183}
   roadThickness: 10
 --- !u!114 &1503229032
@@ -986,6 +986,13 @@ MonoBehaviour:
     - chunkPrefab: {fileID: 7817372815903985251, guid: 91af1bf49ae97124b83a26d462e86bbc, type: 3}
       weightedChance: 2
     - chunkPrefab: {fileID: 7817372815903985251, guid: dc5db514d80c52d4bbb23a94a3977688, type: 3}
+      weightedChance: 1
+  - chunkVariants:
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 21e0dafc4bb6f264790ba77af63b55ab, type: 3}
+      weightedChance: 6
+    - chunkPrefab: {fileID: 7817372815903985251, guid: daa942da7e83d5d438128e76f9c32da6, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: deed20ed7114f7d4eb9471ebab25ac39, type: 3}
       weightedChance: 1
 --- !u!1 &1596743298
 GameObject:
@@ -1169,7 +1176,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1813273182}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 07bb217a99cf36a4bb0710c07d855942, type: 3}
   m_Name: 

@@ -10,7 +10,7 @@ public enum ChunkTypes
     Incline = 1,
     Decline = 2,
     LeftTurn = 3,
-    RightTurn = 4
+    RightTurn = 4,
 }
 
 [System.Serializable]
@@ -36,7 +36,6 @@ public class ChunkPrefabBank : MonoBehaviour
     public GameObject GetChunkByType(ChunkTypes type)
     {
         float randomValue = Random.value;
-        //int variantCount = chunkTypes[(int)type].chunkVariants.Length;
         TypeBank bankToPullFrom = chunkTypes[(int)type];
 
         int selectedWeight = (int)(Random.value * GetFullWeightPerType(bankToPullFrom));
