@@ -1137,6 +1137,63 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   serializedAudioList:
   - {fileID: 8300000, guid: 94d9a850b808df046ace92d6a5c03ce5, type: 3}
+--- !u!1 &1772054717
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1772054719}
+  - component: {fileID: 1772054718}
+  m_Layer: 0
+  m_Name: DecorationHandler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1772054718
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772054717}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4734f3fd3b3fe44cabb32d0ebf8360c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weightedTypes:
+  - weightedPrefabs:
+    - chunkPrefab: {fileID: 8046017033776796326, guid: 5c77a5f32e9acb24d8b79355ab7550f9, type: 3}
+      weightedChance: 5
+    - chunkPrefab: {fileID: 1002636177609005131, guid: 509973c146f45d443975e4ceda8b99af, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 4719996267481638174, guid: 96ba6578ea4e81b4c811c738f3a0d275, type: 3}
+      weightedChance: 3
+    biomeName: Grassy
+  - weightedPrefabs: []
+    biomeName: 
+  - weightedPrefabs: []
+    biomeName: 
+--- !u!4 &1772054719
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1772054717}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -443.9447, y: -121.35678, z: -821.6508}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1813273182
 GameObject:
   m_ObjectHideFlags: 0
@@ -1297,3 +1354,4 @@ SceneRoots:
   - {fileID: 1813273183}
   - {fileID: 2000933238}
   - {fileID: 1062421591}
+  - {fileID: 1772054719}

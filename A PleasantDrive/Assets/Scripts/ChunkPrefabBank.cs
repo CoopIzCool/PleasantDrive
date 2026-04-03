@@ -36,10 +36,13 @@ public class ChunkPrefabBank : MonoBehaviour
     public GameObject GetChunkByType(ChunkTypes type)
     {
         float randomValue = Random.value;
+        //print("Pulling from " +  type + (int)type);
         TypeBank bankToPullFrom = chunkTypes[(int)type];
 
-        int selectedWeight = (int)(Random.value * GetFullWeightPerType(bankToPullFrom));
-        lastUsedChunk = GetRandomChunkByWeight(bankToPullFrom, selectedWeight);
+        //int selectedWeight = (int)(Random.value * GetFullWeightPerType(bankToPullFrom));
+        //lastUsedChunk = GetRandomChunkByWeight(bankToPullFrom, selectedWeight);
+
+        lastUsedChunk = STCMethods.GetWeightedElement(bankToPullFrom.chunkVariants);
         return lastUsedChunk;
     }
 

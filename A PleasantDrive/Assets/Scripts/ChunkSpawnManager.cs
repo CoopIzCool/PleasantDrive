@@ -59,12 +59,17 @@ public class ChunkSpawnManager : MonoBehaviour
     private int turnBuffer = 0;
     private int turnStreak = 0;
     #endregion RNG
+
+    #region Decorum
+    private ChunkDecorationSpawner decorationSpawner;
+    #endregion Decorum
     #endregion Splines
     #endregion Fields
     // Start is called before the first frame update
     void Start()
     {
-        prefabBank = GetComponent<ChunkPrefabBank>();
+        prefabBank = GetComponent<ChunkPrefabBank>(); 
+        decorationSpawner = FindAnyObjectByType<ChunkDecorationSpawner>();
         SetUpRNG();
         SetUpRoad();
         
@@ -151,6 +156,10 @@ public class ChunkSpawnManager : MonoBehaviour
 
         //Step 6:Smooth chunk placements based on proximity to the last to keep chunks in line
         HandleLastChunk(currentRoadChunk.chunkObject, gausianValue);
+
+        //Step 7: Add decorum to road chunk
+        //Temporarily adding in set value to grass, update based on Perlin Noise? when ready
+        decorationSpawner.SpawnDecorum(RoadType.Grass);
 
     }
 
@@ -290,14 +299,14 @@ public class ChunkSpawnManager : MonoBehaviour
                         return prefabBank.GetChunkByType(ChunkTypes.Incline);
                     }
                     //Turn only if its been an amount of turns and we dont have the road turning in on itself (turn steak) End goal is to encourage turns but only those that keep the road healthy
-                    else if(turnSample >= 0.1f && turnBuffer <= 0 && turnStreak > -1)
+                    else if(turnSample <= 0.15f && turnBuffer <= 0 && turnStreak > -1)
                     {
                         print("Turning Left");
                         currentBiomeType = RoadBiomeType.LeftTurn;
                         turnStreak--;
                         return prefabBank.GetChunkByType(ChunkTypes.LeftTurn);
                     }
-                    else if (turnSample <= 0.9f && turnBuffer <= 0 && turnStreak < 1)
+                    else if (turnSample >= 0.85f && turnBuffer <= 0 && turnStreak < 1)
                     {
                         print("Turning Right");
                         currentBiomeType = RoadBiomeType.RightTurn;
@@ -305,7 +314,7 @@ public class ChunkSpawnManager : MonoBehaviour
                         return prefabBank.GetChunkByType(ChunkTypes.RightTurn);
                     }
 
-                    return prefabBank.GetChunkByType(ChunkTypes.RightTurn);
+                    return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
                 
             case RoadBiomeType.Incline:
