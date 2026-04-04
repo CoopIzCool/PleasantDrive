@@ -159,7 +159,7 @@ public class ChunkSpawnManager : MonoBehaviour
 
         //Step 7: Add decorum to road chunk
         //Temporarily adding in set value to grass, update based on Perlin Noise? when ready
-        decorationSpawner.SpawnDecorum(RoadType.Grass);
+        decorationSpawner.SpawnDecorum(RoadType.Grass, currentRoadChunk.chunkObject);
 
     }
 

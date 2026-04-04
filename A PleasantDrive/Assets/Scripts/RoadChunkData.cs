@@ -19,7 +19,7 @@ public class RoadChunkData: MonoBehaviour
 
     private void DespawnChunk()
     {
-        print("Calling Despawn");
+        //print("Calling Despawn");
         chunkManager.SpawnChunkPoint();
     }
 }
