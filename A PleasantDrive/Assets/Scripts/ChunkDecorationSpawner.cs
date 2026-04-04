@@ -22,28 +22,33 @@ public class ChunkDecorationSpawner : MonoBehaviour
 {
     #region 
     [SerializeField] private Biome[] weightedTypes;
+    private static float SAFESPAWNDISTANCE = 13.0f;
+    [SerializeField] private int lowSpawnWeight;
+    [SerializeField] private int mediumSpawnWeight;
+    [SerializeField] private int highSpawnWeight;
     #endregion
 
     public void SpawnDecorum(RoadType roadType, GameObject roadChunk)
     {
+        //print("Trying to spawn");
         float randomDecorumSpawnChance = Random.value;
         int roadTypeIndex = (int)roadType;
         int numOfChunksToSpawn = 0;
         RoadChunkData chunkData = roadChunk.GetComponent<RoadChunkData>();
-        Bounds chunkBounds = roadChunk.GetComponentInChildren<BoxCollider>().bounds;
+        Bounds chunkBounds = roadChunk.GetComponentInChildren<Collider>().bounds;
 
         //I do not feel like breaking down this math function into desmos so guess who is writing this out by hand!!!
-        if (randomDecorumSpawnChance >= 0.95f)
+        if (randomDecorumSpawnChance >= 0.9f)
         {
-            numOfChunksToSpawn = 3;
+            numOfChunksToSpawn = highSpawnWeight;
         }
-        else if (randomDecorumSpawnChance >= 0.85f)
+        else if (randomDecorumSpawnChance >= 0.75f)
         {
-            numOfChunksToSpawn = 2;
+            numOfChunksToSpawn = mediumSpawnWeight;
         }
-        else if (randomDecorumSpawnChance >= 0.7f)
+        else if (randomDecorumSpawnChance >= 0.4f)
         {
-            numOfChunksToSpawn = 1;
+            numOfChunksToSpawn = lowSpawnWeight;
         }
         
         for (int i = 0; i < numOfChunksToSpawn; i++)
@@ -59,19 +64,46 @@ public class ChunkDecorationSpawner : MonoBehaviour
                     Random.Range(chunkBounds.min.x, chunkBounds.max.x),
                     Random.Range(chunkBounds.min.y, chunkBounds.max.y),
                     Random.Range(chunkBounds.min.z, chunkBounds.max.z)
-                    );
+                    ) ;
 
-                    GameObject spawnedDecorum = Instantiate(STCMethods.GetWeightedElement(weightedTypes[roadTypeIndex].weightedPrefabs), (attemptedSpawnLoc) + roadChunk.transform.position, Quaternion.identity);
-                    //print("Spawned an object at" + );
+                attemptedSpawnLoc = roadChunk.transform.rotation * attemptedSpawnLoc;
+
+                Vector3 completeSpawnPoint = attemptedSpawnLoc + roadChunk.transform.position;
+
+                if (!IsPointInterceptingRoad(chunkData, completeSpawnPoint))
+                {
+                    GameObject spawnedDecorum = Instantiate(STCMethods.GetWeightedElement(weightedTypes[roadTypeIndex].weightedPrefabs), completeSpawnPoint, Quaternion.identity);
+                    //print("Spawned an object");
                     spawnedDecorum.transform.parent = roadChunk.transform;
                     breakFromLoop = true;
-                
-
+                }
             }
             
         }
     }
 
+    private bool IsPointInterceptingRoad(RoadChunkData chunkData,Vector3 spawnLoc)
+    {
+        if(Vector3.Distance(chunkData.startPoint.position,spawnLoc) < SAFESPAWNDISTANCE)
+        {
+            //print("With " + spawnLoc + " to " + chunkData.startPoint.position);
+            return true;
+        }
+        if (Vector3.Distance(chunkData.endPoint.position, spawnLoc) < SAFESPAWNDISTANCE)
+        {
+            //print("Failed on End Node");
+            return true;
+        }
+        for(int i = 0; i < chunkData.midPoints.Length; i++)
+        {
+            if(Vector3.Distance(chunkData.endPoint.position, spawnLoc) < SAFESPAWNDISTANCE)
+            {
+                //print("Failed on Mid Node");
+                return true;
+            }
+        }
+        return false;
+    }
 
     
 }

@@ -445,13 +445,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 963194225}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: -10}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 1, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -90, z: 0}
 --- !u!45 &963194229
 Skybox:
   m_ObjectHideFlags: 0
@@ -944,7 +944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c513ab464b1ef0142ab00651baf94dbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chunkCount: 10
+  chunkCount: 200
   chunkFather: {fileID: 1813273183}
   roadThickness: 10
 --- !u!114 &1503229032
@@ -1179,6 +1179,9 @@ MonoBehaviour:
     biomeName: 
   - weightedPrefabs: []
     biomeName: 
+  lowSpawnWeight: 9
+  mediumSpawnWeight: 6
+  highSpawnWeight: 3
 --- !u!4 &1772054719
 Transform:
   m_ObjectHideFlags: 0
