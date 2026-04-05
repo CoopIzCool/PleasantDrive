@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &3196969379786770349
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8840281336265117975}
+  - component: {fileID: 6472324298455590032}
+  m_Layer: 0
+  m_Name: DecorationHandler
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8840281336265117975
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3196969379786770349}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -443.9447, y: -121.35678, z: -821.6508}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6472324298455590032
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3196969379786770349}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d4734f3fd3b3fe44cabb32d0ebf8360c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weightedTypes:
+  - weightedPrefabs:
+    - chunkPrefab: {fileID: 8046017033776796326, guid: 5c77a5f32e9acb24d8b79355ab7550f9, type: 3}
+      weightedChance: 5
+    - chunkPrefab: {fileID: 1002636177609005131, guid: 509973c146f45d443975e4ceda8b99af, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 4719996267481638174, guid: 96ba6578ea4e81b4c811c738f3a0d275, type: 3}
+      weightedChance: 3
+    biomeName: Grassy
+  - weightedPrefabs: []
+    biomeName: 
+  - weightedPrefabs: []
+    biomeName: 
+  lowSpawnWeight: 9
+  mediumSpawnWeight: 6
+  highSpawnWeight: 3

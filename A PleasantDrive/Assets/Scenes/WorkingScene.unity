@@ -944,7 +944,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c513ab464b1ef0142ab00651baf94dbd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  chunkCount: 200
+  chunkCount: 10
   chunkFather: {fileID: 1813273183}
   roadThickness: 10
 --- !u!114 &1503229032
@@ -962,12 +962,24 @@ MonoBehaviour:
   chunkTypes:
   - chunkVariants:
     - chunkPrefab: {fileID: 7817372815903985251, guid: cab98b39be2e2dc458e3b7ac4c693da2, type: 3}
-      weightedChance: 1
+      weightedChance: 50
+    - chunkPrefab: {fileID: 7817372815903985251, guid: ef08dc409f299c5478be2bb316de8fd7, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 2c26c34f71ec5e54f9fa6d1995225e2b, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: e0a66fcef930a0f4e9f3ea2229223b8e, type: 3}
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: 21ba8d19f3a586b46b1817df422da31e, type: 3}
+      weightedChance: 2
   - chunkVariants:
     - chunkPrefab: {fileID: 7817372815903985251, guid: e26635f02ce55794582adbde8e3b8713, type: 3}
-      weightedChance: 2
+      weightedChance: 3
     - chunkPrefab: {fileID: 7817372815903985251, guid: 9ea8500450539ee4e84c1d4a6af53086, type: 3}
-      weightedChance: 1
+      weightedChance: 2
+    - chunkPrefab: {fileID: 7817372815903985251, guid: cef0843d88fb2f4438e59abcd81b3d51, type: 3}
+      weightedChance: 0
+    - chunkPrefab: {fileID: 7817372815903985251, guid: c09ca7400722e6646929cb7a4c8722ab, type: 3}
+      weightedChance: 0
   - chunkVariants:
     - chunkPrefab: {fileID: 7817372815903985251, guid: b1152e7a1dfb75c478a112837a2bbcb2, type: 3}
       weightedChance: 2

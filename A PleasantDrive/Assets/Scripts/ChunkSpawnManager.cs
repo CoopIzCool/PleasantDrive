@@ -177,7 +177,7 @@ public class ChunkSpawnManager : MonoBehaviour
                 currentRoadChunk.chunkObject.transform.position = (lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.position + yVariance);
                 TestSpline.RemoveAt(TestSpline.Count - 1);
                 //TestSpline.Count;
-                AddKnotToSpline(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().startPoint.position);
+                AddKnotToSpline(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().startPoint.position, currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().startPoint.rotation);
                 //currentRoadChunk.totalKnotNum += 1;
                 lastZOffset = Vector3.zero;
             }
@@ -248,21 +248,22 @@ public class ChunkSpawnManager : MonoBehaviour
         for(int i = 0; i <  currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints.Length; i++)
         {
             Vector3 spawnedRoadChunkMidPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].position;
-            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.6f, 0));
+            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.6f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].rotation);
             currentRoadChunk.totalKnotNum += 1;
         }
 
         Vector3 spawnedRoadChunkEndPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.position;
-        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.6f, 0));
+        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.6f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.rotation);
         //currentRoadChunk.totalKnotNum += 1;
 
         currentChunkQueue.Enqueue(currentRoadChunk);
 
     }
 
-    private void AddKnotToSpline( Vector3 knotPos)
+    private void AddKnotToSpline(Vector3 knotPos, Quaternion knotRot)
     {
         BezierKnot newKnot = new BezierKnot(knotPos);
+        newKnot.Rotation = knotRot;
         TestSpline.Add(newKnot);
         TestSpline.SetTangentMode(TangentMode.AutoSmooth);
         
@@ -291,7 +292,7 @@ public class ChunkSpawnManager : MonoBehaviour
                         biomeSteak = 0.98f;
                         return prefabBank.GetChunkByType(ChunkTypes.Decline);
                     }
-                    else if (perlinSample >= 0.875f)
+                    else if (perlinSample >= 0.575f)
                     {
                         print("Going high");
                         currentBiomeType = RoadBiomeType.Incline;

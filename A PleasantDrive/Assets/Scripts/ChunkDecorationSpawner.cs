@@ -22,7 +22,7 @@ public class ChunkDecorationSpawner : MonoBehaviour
 {
     #region 
     [SerializeField] private Biome[] weightedTypes;
-    private static float SAFESPAWNDISTANCE = 13.0f;
+    private static float SAFESPAWNDISTANCE = 20.0f;
     [SerializeField] private int lowSpawnWeight;
     [SerializeField] private int mediumSpawnWeight;
     [SerializeField] private int highSpawnWeight;
