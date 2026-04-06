@@ -133,9 +133,18 @@ public class ChunkSpawnManager : MonoBehaviour
     public void SpawnChunkPoint()
     {
         RoadChunkHolder currentRoadChunk = new RoadChunkHolder();
-        
+
         //Step 1: get random chunk with terrain
-        currentRoadChunk.chunkObject = Instantiate(GetChunkPrefab());
+        //Hey future Ryan, if this is gonna be a problem should these be converted into a pooler? Maybe past Ryan maybe. 
+        if (lastGameObjectSpawnedInQueue != null)
+        {
+            currentRoadChunk.chunkObject = Instantiate(GetChunkPrefab());
+        }
+        else
+        {
+            currentRoadChunk.chunkObject = Instantiate(prefabBank.GetFirstChunk());
+        }
+            
         //if(lastGameObjectSpawnedInQueue != null)
         //{
         //    currentRoadChunk.chunkObject.transform.forward = lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.forward;
@@ -292,7 +301,7 @@ public class ChunkSpawnManager : MonoBehaviour
                         biomeSteak = 0.98f;
                         return prefabBank.GetChunkByType(ChunkTypes.Decline);
                     }
-                    else if (perlinSample >= 0.575f)
+                    else if (perlinSample >= 0.875f)
                     {
                         print("Going high");
                         currentBiomeType = RoadBiomeType.Incline;

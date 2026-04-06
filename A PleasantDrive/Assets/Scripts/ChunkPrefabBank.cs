@@ -61,6 +61,12 @@ public class ChunkPrefabBank : MonoBehaviour
         return fullWeight;
     }
 
+    public GameObject GetFirstChunk()
+    {
+        lastUsedChunk = chunkTypes[0].chunkVariants[0].chunkPrefab;
+        return lastUsedChunk;
+    }
+
     private GameObject GetRandomChunkByWeight(TypeBank typeBank, int selectedWeight)
     {
         if(selectedWeight < 0 || selectedWeight > GetFullWeightPerType(typeBank))
