@@ -7,8 +7,8 @@ public class RadioMusicHandler : MonoBehaviour
     #region Fields
     [SerializeField] private RadioStationData[] radioStations;
     [SerializeField] private AudioSource staticAudio;
-    private KeyCode radioLeft = KeyCode.LeftArrow;
-    private KeyCode radioRight = KeyCode.RightArrow;
+    private KeyCode radioLeft = KeyCode.Q;
+    private KeyCode radioRight = KeyCode.E;
     private int currentStation = 0;
     #endregion Fields
     // Start is called before the first frame update
