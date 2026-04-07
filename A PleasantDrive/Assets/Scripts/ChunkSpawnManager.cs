@@ -48,6 +48,7 @@ public class ChunkSpawnManager : MonoBehaviour
     private static float MEDIANGAUSIANVALUE = 0.674f;
     private static float ROADOFFSETTHRESHOLD = 1.0f;
     private float gausianValue = 0.0f;
+    #endregion Splines
 
     #region RNG
     private float xRandomSeed;
@@ -63,7 +64,12 @@ public class ChunkSpawnManager : MonoBehaviour
     #region Decorum
     private ChunkDecorationSpawner decorationSpawner;
     #endregion Decorum
-    #endregion Splines
+
+    #region Despawning
+    [SerializeField] private int chunksPassedBeforeDespawning;
+    int countedChunks = 0;
+    #endregion Despawning
+
     #endregion Fields
     // Start is called before the first frame update
     void Start()
@@ -144,6 +150,7 @@ public class ChunkSpawnManager : MonoBehaviour
         {
             currentRoadChunk.chunkObject = Instantiate(prefabBank.GetFirstChunk());
         }
+        currentRoadChunk.chunkObject.GetComponent<RoadChunkData>()?.SetChunkManager(this);
             
         //if(lastGameObjectSpawnedInQueue != null)
         //{
@@ -377,5 +384,14 @@ public class ChunkSpawnManager : MonoBehaviour
                     return prefabBank.GetChunkByType(ChunkTypes.Flat);
                 }
         }  
+    }
+
+    public void PassedDespawnPoint()
+    {
+        countedChunks++;
+        if(countedChunks >= chunksPassedBeforeDespawning)
+        {
+            SpawnChunkPoint();
+        }
     }
 }

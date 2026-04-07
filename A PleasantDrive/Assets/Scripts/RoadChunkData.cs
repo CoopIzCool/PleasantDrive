@@ -9,12 +9,18 @@ public class RoadChunkData: MonoBehaviour
     public Transform endPoint;
     public int splineKnots;
     private ChunkSpawnManager chunkManager;
-    
 
     public void Start()
     {
-        chunkManager = FindAnyObjectByType<ChunkSpawnManager>();
-        GetComponent<OutOfBoundsComponent>().outOfBoundsEvent.AddListener(DespawnChunk);
+        //chunkManager = FindAnyObjectByType<ChunkSpawnManager>();
+        //GetComponent<OutOfBoundsComponent>().outOfBoundsEvent.AddListener(DespawnChunk);
+        GetComponentInChildren<PassedDespawnPoint>().outOfBoundsEvent.AddListener(DespawnChunk);
+    }
+
+
+    public void SetChunkManager(ChunkSpawnManager manager)
+    {
+        chunkManager = manager;
     }
 
     private void DespawnChunk()
