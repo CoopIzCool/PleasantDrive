@@ -14,13 +14,14 @@ public class RoadChunkData: MonoBehaviour
     {
         //chunkManager = FindAnyObjectByType<ChunkSpawnManager>();
         //GetComponent<OutOfBoundsComponent>().outOfBoundsEvent.AddListener(DespawnChunk);
-        GetComponentInChildren<PassedDespawnPoint>().outOfBoundsEvent.AddListener(DespawnChunk);
+        
     }
 
 
     public void SetChunkManager(ChunkSpawnManager manager)
     {
         chunkManager = manager;
+        GetComponentInChildren<PassedDespawnPoint>().outOfBoundsEvent.AddListener(chunkManager.PassedDespawnPoint);
     }
 
     private void DespawnChunk()
