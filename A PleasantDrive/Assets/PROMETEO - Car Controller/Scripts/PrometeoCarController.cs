@@ -377,7 +377,8 @@ public class PrometeoCarController : MonoBehaviour
       if(useUI){
           try{
             float absoluteCarSpeed = Mathf.Abs(carSpeed);
-            carSpeedText.text = Mathf.RoundToInt(absoluteCarSpeed).ToString();
+                //Updated to abreviate to the first decimal
+            carSpeedText.text = (Mathf.Round((absoluteCarSpeed* 20.0f)/3.0f) * 0.1f).ToString();
           }catch(Exception ex){
             Debug.LogWarning(ex);
           }

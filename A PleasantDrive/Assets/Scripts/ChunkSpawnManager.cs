@@ -391,7 +391,7 @@ public class ChunkSpawnManager : MonoBehaviour
         countedChunks++;
         if(countedChunks >= chunksPassedBeforeDespawning)
         {
-            print(countedChunks);
+            //print(countedChunks);
             SpawnChunkPoint();
         }
     }
