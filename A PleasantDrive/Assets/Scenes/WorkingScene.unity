@@ -852,7 +852,7 @@ GameObject:
   - component: {fileID: 845377524}
   - component: {fileID: 845377523}
   m_Layer: 5
-  m_Name: MilesToGo (1)
+  m_Name: MileCounter
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
