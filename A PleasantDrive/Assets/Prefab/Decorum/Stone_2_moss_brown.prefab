@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1436410900448673895}
   - component: {fileID: -8294998213477371666}
+  - component: {fileID: 285770744349231827}
   m_Layer: 0
   m_Name: Stone_2_moss_brown
   m_TagString: Untagged
@@ -53,6 +54,18 @@ LODGroup:
     renderers:
     - renderer: {fileID: 7440200956647298379}
   m_Enabled: 1
+--- !u!114 &285770744349231827
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1056389336841671036}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc0bc69af40bab44180f03019130c505, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1347245514447568148
 GameObject:
   m_ObjectHideFlags: 0

@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7261340187394989430}
   - component: {fileID: 4081546446347158005}
+  - component: {fileID: 8150630691208646792}
   m_Layer: 0
   m_Name: Stone_5_brown
   m_TagString: Untagged
@@ -53,6 +54,18 @@ LODGroup:
     renderers:
     - renderer: {fileID: 644199246683775746}
   m_Enabled: 1
+--- !u!114 &8150630691208646792
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3282907106401455947}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc0bc69af40bab44180f03019130c505, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &5058511252275363734
 GameObject:
   m_ObjectHideFlags: 0

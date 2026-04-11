@@ -22,11 +22,22 @@ public class ChunkDecorationSpawner : MonoBehaviour
 {
     #region 
     [SerializeField] private Biome[] weightedTypes;
-    private static float SAFESPAWNDISTANCE = 20.0f;
+    private static float SAFESPAWNDISTANCE = 25.0f;
     [SerializeField] private int lowSpawnWeight;
     [SerializeField] private int mediumSpawnWeight;
     [SerializeField] private int highSpawnWeight;
+
+    private float rngSeed;
     #endregion
+
+    private void Start()
+    {
+        rngSeed = UnityEngine.Random.value * 1000000.0f;
+    }
+    private void Update()
+    {
+        rngSeed += 1.0f;
+    }
 
     public void SpawnDecorum(RoadType roadType, GameObject roadChunk)
     {
@@ -72,9 +83,11 @@ public class ChunkDecorationSpawner : MonoBehaviour
 
                 if (!IsPointInterceptingRoad(chunkData, completeSpawnPoint))
                 {
-                    GameObject spawnedDecorum = Instantiate(STCMethods.GetWeightedElement(weightedTypes[roadTypeIndex].weightedPrefabs), completeSpawnPoint, Quaternion.identity);
+                    //Return the object and have a perlin rotation that changes over time copled with a +- ten degree variance
+                    GameObject spawnedDecorum = Instantiate(STCMethods.GetWeightedElement(weightedTypes[roadTypeIndex].weightedPrefabs), completeSpawnPoint, 
+                        Quaternion.Euler(new Vector3(0,(Mathf.PerlinNoise(0,rngSeed) * 360.0f) + UnityEngine.Random.Range(-10.0f,10.0f),0 )));
                     //print("Spawned an object");
-                    spawnedDecorum.transform.parent = roadChunk.transform;
+                    spawnedDecorum.transform.parent = roadChunk.transform.GetChild(0);
                     breakFromLoop = true;
                 }
             }
