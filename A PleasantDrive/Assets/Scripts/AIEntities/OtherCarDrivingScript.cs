@@ -64,12 +64,12 @@ public class OtherCarDrivingScript : MonoBehaviour
     private void ScrapeChunks(RoadChunkData roadChunkToUse)
     {
         pointsPerChunk.Clear();
-        pointsPerChunk.Add(roadChunkToUse.endPoint.position + new Vector3(5.0f, 0, 0));
+        pointsPerChunk.Add(roadChunkToUse.endPoint.position);
         for(int i = roadChunkToUse.midPoints.Length-1; i >= 0; i--)
         {
-            pointsPerChunk.Add(roadChunkToUse.midPoints[i].position + new Vector3(5.0f, 0,0));
+            pointsPerChunk.Add(roadChunkToUse.midPoints[i].position);
         }
-        pointsPerChunk.Add(roadChunkToUse.startPoint.position + new Vector3(5.0f, 0, 0));
+        pointsPerChunk.Add(roadChunkToUse.startPoint.position);
 
         currentPointToDriveTo = 0;
     }
