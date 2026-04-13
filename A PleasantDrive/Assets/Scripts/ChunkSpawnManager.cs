@@ -66,9 +66,17 @@ public class ChunkSpawnManager : MonoBehaviour
     #endregion Decorum
 
     #region Despawning
+    [Header("Despawning")]
     [SerializeField] private int chunksPassedBeforeDespawning;
     int countedChunks = 0;
     #endregion Despawning
+
+    #region AI
+    //Replace with prefab bank
+    [Header("AI")]
+    [SerializeField] private GameObject aiCarPrefab;
+    [SerializeField] private float aiSpawnChance;
+    #endregion AI
 
     #endregion Fields
     // Start is called before the first frame update
@@ -145,6 +153,7 @@ public class ChunkSpawnManager : MonoBehaviour
         if (lastGameObjectSpawnedInQueue != null)
         {
             currentRoadChunk.chunkObject = Instantiate(GetChunkPrefab());
+            currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().previousChunk = lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>();
         }
         else
         {
@@ -152,10 +161,6 @@ public class ChunkSpawnManager : MonoBehaviour
         }
         currentRoadChunk.chunkObject.GetComponent<RoadChunkData>()?.SetChunkManager(this);
             
-        //if(lastGameObjectSpawnedInQueue != null)
-        //{
-        //    currentRoadChunk.chunkObject.transform.forward = lastGameObjectSpawnedInQueue.GetComponent<RoadChunkData>().endPoint.forward;
-        //}
         currentRoadChunk.totalKnotNum = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().splineKnots;
 
         //Step 2: add random levels of z variance. NEED (occasionally Add y variance)
@@ -177,6 +182,8 @@ public class ChunkSpawnManager : MonoBehaviour
         //Temporarily adding in set value to grass, update based on Perlin Noise? when ready
         decorationSpawner.SpawnDecorum(RoadType.Grass, currentRoadChunk.chunkObject);
 
+        //Step 8: Occasionally add in a car 
+        AISpawnHandling(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>());
     }
 
     #region Chunk Spawning and Handling
@@ -395,4 +402,17 @@ public class ChunkSpawnManager : MonoBehaviour
             SpawnChunkPoint();
         }
     }
+
+    #region AI Handling
+    private void AISpawnHandling(RoadChunkData chunkData)
+    {
+        float spawnOdds = UnityEngine.Random.value * aiSpawnChance;
+        if(spawnOdds < 1.0f)
+        {
+            OtherCarDrivingScript newCar = Instantiate(aiCarPrefab,chunkData.endPoint.position,Quaternion.identity).GetComponent<OtherCarDrivingScript>();
+            newCar.SetCurrentRoadChunk(chunkData);
+            print("BeepBeep");
+        }
+    }
+    #endregion
 }

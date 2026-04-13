@@ -2087,9 +2087,17 @@ PrefabInstance:
       value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
+      propertyPath: aiCarPrefab
+      value: 
+      objectReference: {fileID: 3859950695711406603, guid: 848bac2400a2f5d4481a27b005a7f921, type: 3}
+    - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
       propertyPath: chunkFather
       value: 
       objectReference: {fileID: 1813273183}
+    - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
+      propertyPath: aiSpawnChance
+      value: 40
+      objectReference: {fileID: 0}
     - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
       propertyPath: chunksPassedBeforeDespawning
       value: 6

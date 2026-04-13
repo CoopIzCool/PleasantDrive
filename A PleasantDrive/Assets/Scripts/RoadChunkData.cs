@@ -10,11 +10,12 @@ public class RoadChunkData: MonoBehaviour
     public int splineKnots;
     private ChunkSpawnManager chunkManager;
 
+    #region This is a retarded solution and you know it Ryan
+    public RoadChunkData previousChunk;
+    #endregion
+
     public void Start()
     {
-        //chunkManager = FindAnyObjectByType<ChunkSpawnManager>();
-        //GetComponent<OutOfBoundsComponent>().outOfBoundsEvent.AddListener(DespawnChunk);
-        
     }
 
 
@@ -23,6 +24,8 @@ public class RoadChunkData: MonoBehaviour
         chunkManager = manager;
         GetComponentInChildren<PassedDespawnPoint>().outOfBoundsEvent.AddListener(chunkManager.PassedDespawnPoint);
     }
+
+
 
     private void DespawnChunk()
     {
