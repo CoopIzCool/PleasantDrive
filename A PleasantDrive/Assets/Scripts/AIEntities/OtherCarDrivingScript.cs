@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
+
 public class OtherCarDrivingScript : MonoBehaviour
 {
     #region Fields
@@ -12,7 +13,8 @@ public class OtherCarDrivingScript : MonoBehaviour
     #region Movement
     [Header("Movement Fields")]
     [SerializeField] private float vehicleSpeed;
-    [SerializeField] private float rotationSpeed;
+    [SerializeField] private float[] drivingRotationSpeeds;
+    private float rotationSpeed;
     [SerializeField] private float distanceToNextPoint;
     #endregion Movement
     #endregion
@@ -20,7 +22,7 @@ public class OtherCarDrivingScript : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+        rotationSpeed = drivingRotationSpeeds[0];
     }
 
     // Update is called once per frame
@@ -46,7 +48,28 @@ public class OtherCarDrivingScript : MonoBehaviour
     public void SetCurrentRoadChunk(RoadChunkData _currentRoadChunk)
     {
         currentRoadChunk = _currentRoadChunk;
+        
         ScrapeChunks(currentRoadChunk);
+
+        
+    }
+
+    private void SetRotationSpeedByChunkType(RoadBiomeType roadType)
+    {
+        switch(roadType)
+        {
+            case RoadBiomeType.LeftTurn:
+            case RoadBiomeType.RightTurn:
+                {
+                    rotationSpeed = drivingRotationSpeeds[1];
+                }
+                break;
+            default:
+                {
+                    rotationSpeed = drivingRotationSpeeds[0];
+                }
+                break;
+        }
     }
 
 

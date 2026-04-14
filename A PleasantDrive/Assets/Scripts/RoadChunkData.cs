@@ -10,8 +10,9 @@ public class RoadChunkData: MonoBehaviour
     public int splineKnots;
     private ChunkSpawnManager chunkManager;
 
-    #region This is a retarded solution and you know it Ryan
+    #region Specific Chunk Data
     public RoadChunkData previousChunk;
+    [SerializeField] public RoadBiomeType roadType {  get; private set; }
     #endregion
 
     public void Start()

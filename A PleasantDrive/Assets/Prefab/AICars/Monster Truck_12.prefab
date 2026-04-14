@@ -279,7 +279,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7199546247579947592}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0.7071068, z: 0, w: 0.7071068}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1.2, y: 1.2, z: 1.2}
   m_ConstrainProportionsScale: 1
@@ -289,7 +289,7 @@ Transform:
   - {fileID: 2930498636687318669}
   - {fileID: 3636956483986437027}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 90, z: 0}
 --- !u!33 &6849383577751160663
 MeshFilter:
   m_ObjectHideFlags: 0
@@ -360,8 +360,8 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 2.4866807, y: 2.398894, z: 6.065912}
-  m_Center: {x: 0.00048828125, y: 1.6820887, z: -0.16884923}
+  m_Size: {x: 2.4866807, y: 2.7458854, z: 6.065912}
+  m_Center: {x: 0.00048826137, y: 1.5085942, z: -0.16884923}
 --- !u!114 &-5616401600076989533
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -375,8 +375,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   pointsPerChunk: []
-  vehicleSpeed: 10
-  rotationSpeed: 10
+  vehicleSpeed: 20
+  drivingRotationSpeeds:
+  - 2
+  - 1
   distanceToNextPoint: 5
 --- !u!54 &-6822838223320355839
 Rigidbody:

@@ -76,6 +76,7 @@ public class ChunkSpawnManager : MonoBehaviour
     [Header("AI")]
     [SerializeField] private GameObject aiCarPrefab;
     [SerializeField] private float aiSpawnChance;
+    private AICarSpawner carSpawner;
     #endregion AI
 
     #endregion Fields
@@ -84,6 +85,7 @@ public class ChunkSpawnManager : MonoBehaviour
     {
         prefabBank = GetComponent<ChunkPrefabBank>(); 
         decorationSpawner = FindAnyObjectByType<ChunkDecorationSpawner>();
+        carSpawner = GetComponent<AICarSpawner>();
         SetUpRNG();
         SetUpRoad();
         
@@ -183,7 +185,7 @@ public class ChunkSpawnManager : MonoBehaviour
         decorationSpawner.SpawnDecorum(RoadType.Grass, currentRoadChunk.chunkObject);
 
         //Step 8: Occasionally add in a car 
-        AISpawnHandling(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>());
+        carSpawner.AISpawnHandling(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>());
     }
 
     #region Chunk Spawning and Handling
@@ -403,16 +405,4 @@ public class ChunkSpawnManager : MonoBehaviour
         }
     }
 
-    #region AI Handling
-    private void AISpawnHandling(RoadChunkData chunkData)
-    {
-        float spawnOdds = UnityEngine.Random.value * aiSpawnChance;
-        if(spawnOdds < 1.0f)
-        {
-            OtherCarDrivingScript newCar = Instantiate(aiCarPrefab,chunkData.endPoint.position,Quaternion.identity).GetComponent<OtherCarDrivingScript>();
-            newCar.SetCurrentRoadChunk(chunkData);
-            print("BeepBeep");
-        }
-    }
-    #endregion
 }

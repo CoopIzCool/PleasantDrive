@@ -2105,8 +2105,36 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5802317839726096908, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2407106200695533597}
   m_SourcePrefab: {fileID: 100100000, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
+--- !u!1 &2407106200695533596 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5802317839726096908, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
+  m_PrefabInstance: {fileID: 2407106200695533595}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2407106200695533597
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2407106200695533596}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70535d355e4af65408062bc822be91ae, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  carPrefabs:
+  - {fileID: 3786326439804512758, guid: c95ae40a8c47fd947a5831fc6640b92a, type: 3}
+  - {fileID: 793685457875359081, guid: 9e888eae0f3efc449aac59e7065b5949, type: 3}
+  - {fileID: 7199546247579947592, guid: cef6b08833caa904db32596249746d9e, type: 3}
+  - {fileID: 745966575250574594, guid: 3c7299296780dfb48a9190ff5c5df363, type: 3}
+  - {fileID: 1718881139866272103, guid: cffb7459254ec584186a99d990da8522, type: 3}
+  - {fileID: 3859950695711406603, guid: 848bac2400a2f5d4481a27b005a7f921, type: 3}
+  - {fileID: 2922220883736789182, guid: f149ee928a7c0f34ebb7d96a1a00c049, type: 3}
 --- !u!1001 &5245463946389937391
 PrefabInstance:
   m_ObjectHideFlags: 0
