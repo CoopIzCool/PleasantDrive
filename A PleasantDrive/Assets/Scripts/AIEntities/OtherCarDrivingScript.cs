@@ -39,7 +39,7 @@ public class OtherCarDrivingScript : MonoBehaviour
 
         if(transform.position.y <= -50)
         {
-            Destroy(gameObject);
+            DisposeOfObject();
         }
     }
 
@@ -56,21 +56,37 @@ public class OtherCarDrivingScript : MonoBehaviour
         currentPointToDriveTo++;
         if (currentPointToDriveTo >= pointsPerChunk.Count)
         {
-            currentRoadChunk = currentRoadChunk.previousChunk;
-            ScrapeChunks(currentRoadChunk);
+            if(currentRoadChunk.previousChunk == null)
+            {
+                DisposeOfObject();
+            }
+            else
+            {
+                currentRoadChunk = currentRoadChunk.previousChunk;
+                ScrapeChunks(currentRoadChunk);
+            }
+
         }
     }
 
     private void ScrapeChunks(RoadChunkData roadChunkToUse)
     {
+        Vector3 offsetVector = new Vector3(0, 0, -5f);
+        offsetVector = roadChunkToUse.gameObject.transform.rotation * offsetVector;
         pointsPerChunk.Clear();
-        pointsPerChunk.Add(roadChunkToUse.endPoint.position);
+        pointsPerChunk.Add(roadChunkToUse.endPoint.position + offsetVector);
+ 
         for(int i = roadChunkToUse.midPoints.Length-1; i >= 0; i--)
         {
-            pointsPerChunk.Add(roadChunkToUse.midPoints[i].position);
+            pointsPerChunk.Add(roadChunkToUse.midPoints[i].position + offsetVector);
         }
-        pointsPerChunk.Add(roadChunkToUse.startPoint.position);
+        pointsPerChunk.Add(roadChunkToUse.startPoint.position + offsetVector);
 
         currentPointToDriveTo = 0;
+    }
+
+    private void DisposeOfObject()
+    {
+        Destroy(gameObject);
     }
 }
