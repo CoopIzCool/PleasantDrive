@@ -378,8 +378,8 @@ MonoBehaviour:
   vehicleSpeed: 20
   drivingRotationSpeeds:
   - 2
-  - 1
-  distanceToNextPoint: 5
+  - 0.7
+  distanceToNextPoint: 6
 --- !u!54 &-6822838223320355839
 Rigidbody:
   m_ObjectHideFlags: 0

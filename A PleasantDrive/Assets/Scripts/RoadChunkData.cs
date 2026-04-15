@@ -12,11 +12,23 @@ public class RoadChunkData: MonoBehaviour
 
     #region Specific Chunk Data
     public RoadChunkData previousChunk;
-    [SerializeField] public RoadBiomeType roadType {  get; private set; }
+    [SerializeField] public RoadBiomeType roadType;
+    private float turnSpacing = 1.0f;
+    #endregion
+
+    #region Properties
+    public float TurnSpacing
+    {
+        get {  return turnSpacing; } 
+    }
     #endregion
 
     public void Start()
     {
+        if(roadType == RoadBiomeType.LeftTurn || roadType == RoadBiomeType.RightTurn)
+        {
+            turnSpacing = 1.6f;
+        }
     }
 
 

@@ -97,19 +97,19 @@ public class ChunkDecorationSpawner : MonoBehaviour
 
     private bool IsPointInterceptingRoad(RoadChunkData chunkData,Vector3 spawnLoc)
     {
-        if(Vector3.Distance(chunkData.startPoint.position,spawnLoc) < SAFESPAWNDISTANCE)
+        if(Vector3.Distance(chunkData.startPoint.position,spawnLoc) < (SAFESPAWNDISTANCE * chunkData.TurnSpacing))
         {
             //print("With " + spawnLoc + " to " + chunkData.startPoint.position);
             return true;
         }
-        if (Vector3.Distance(chunkData.endPoint.position, spawnLoc) < SAFESPAWNDISTANCE)
+        if (Vector3.Distance(chunkData.endPoint.position, spawnLoc) < (SAFESPAWNDISTANCE * chunkData.TurnSpacing))
         {
             //print("Failed on End Node");
             return true;
         }
         for(int i = 0; i < chunkData.midPoints.Length; i++)
         {
-            if(Vector3.Distance(chunkData.endPoint.position, spawnLoc) < SAFESPAWNDISTANCE)
+            if(Vector3.Distance(chunkData.endPoint.position, spawnLoc) < (SAFESPAWNDISTANCE * chunkData.TurnSpacing))
             {
                 //print("Failed on Mid Node");
                 return true;

@@ -290,6 +290,8 @@ MonoBehaviour:
   midPoints: []
   endPoint: {fileID: 2426334910328093096}
   splineKnots: 1
+  previousChunk: {fileID: 0}
+  roadType: 1
 --- !u!114 &5594184337516982191
 MonoBehaviour:
   m_ObjectHideFlags: 0
