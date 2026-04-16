@@ -185,6 +185,8 @@ public class ChunkSpawnManager : MonoBehaviour
         decorationSpawner.SpawnDecorum(RoadType.Grass, currentRoadChunk.chunkObject);
 
         //Step 8: Occasionally add in a car 
+        if(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().roadType != RoadBiomeType.LeftTurn ||
+            currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().roadType != RoadBiomeType.RightTurn)
         carSpawner.AISpawnHandling(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>());
     }
 

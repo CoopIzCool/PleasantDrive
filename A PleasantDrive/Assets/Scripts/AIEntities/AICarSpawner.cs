@@ -15,7 +15,7 @@ public class AICarSpawner : MonoBehaviour
         int randomCarPrefabIndex = (int)(Random.value* carPrefabs.Length);
         if (spawnOdds < 1.0f)
         {
-            OtherCarDrivingScript newCar = Instantiate(carPrefabs[randomCarPrefabIndex], chunkData.endPoint.position, Quaternion.identity).GetComponent<OtherCarDrivingScript>();
+            OtherCarDrivingScript newCar = Instantiate(carPrefabs[randomCarPrefabIndex], chunkData.endPoint.position, chunkData.gameObject.transform.rotation).GetComponent<OtherCarDrivingScript>();
             newCar.SetCurrentRoadChunk(chunkData);
             print("BeepBeep");
         }

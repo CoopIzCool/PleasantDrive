@@ -27,7 +27,7 @@ public class RoadChunkData: MonoBehaviour
     {
         if(roadType == RoadBiomeType.LeftTurn || roadType == RoadBiomeType.RightTurn)
         {
-            turnSpacing = 1.6f;
+            turnSpacing = 3.0f;
         }
     }
 

@@ -48,7 +48,9 @@ public class OtherCarDrivingScript : MonoBehaviour
     public void SetCurrentRoadChunk(RoadChunkData _currentRoadChunk)
     {
         currentRoadChunk = _currentRoadChunk;
-        
+        SetRotationSpeedByChunkType(_currentRoadChunk.roadType);
+
+
         ScrapeChunks(currentRoadChunk);
 
         
@@ -75,7 +77,7 @@ public class OtherCarDrivingScript : MonoBehaviour
 
     private void SetNextDriveToPoint()
     {
-        print("NextPoint");
+        //print("NextPoint");
         currentPointToDriveTo++;
         if (currentPointToDriveTo >= pointsPerChunk.Count)
         {
