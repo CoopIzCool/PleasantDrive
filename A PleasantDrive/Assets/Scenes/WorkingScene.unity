@@ -1866,6 +1866,14 @@ PrefabInstance:
       propertyPath: masterVolume
       value: 0.201
       objectReference: {fileID: 0}
+    - target: {fileID: 6292903593814970976, guid: 1fadbb919c9654e03a093591525f23b3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6292903594645419043, guid: 1fadbb919c9654e03a093591525f23b3, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6292903594680313493, guid: 1fadbb919c9654e03a093591525f23b3, type: 3}
       propertyPath: m_Volume
       value: 0.4
@@ -2287,36 +2295,44 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].biomeName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
-      propertyPath: weightedTypes.Array.data[1].biomeName
       value: Grassy
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[1].biomeName
+      value: Autumn
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].biomeName
+      value: Cold
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.size
-      value: 11
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.size
-      value: 4
+      value: 11
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.size
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[0].chunkPrefab
       value: 
-      objectReference: {fileID: 4271905167138607669, guid: d2ea167a5d0427a469ab074c5f6bbe03, type: 3}
+      objectReference: {fileID: 8046017033776796326, guid: 5c77a5f32e9acb24d8b79355ab7550f9, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[1].chunkPrefab
       value: 
-      objectReference: {fileID: 4271905167138607669, guid: 87b88f07949cd784789e3e8c6f5e5b6c, type: 3}
+      objectReference: {fileID: 1002636177609005131, guid: 509973c146f45d443975e4ceda8b99af, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[2].chunkPrefab
       value: 
-      objectReference: {fileID: 4271905167138607669, guid: 79b011a7f8bb4384abc0d84903788809, type: 3}
+      objectReference: {fileID: 4719996267481638174, guid: 96ba6578ea4e81b4c811c738f3a0d275, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[3].chunkPrefab
       value: 
-      objectReference: {fileID: 8046017033776796326, guid: c0c817ca666b2404b8d1abaee710f8ab, type: 3}
+      objectReference: {fileID: 4271905167138607669, guid: b4ea18b6bf2400f4ea9613f65a35e0ea, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[4].chunkPrefab
       value: 
@@ -2344,19 +2360,19 @@ PrefabInstance:
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[0].chunkPrefab
       value: 
-      objectReference: {fileID: 8046017033776796326, guid: 5c77a5f32e9acb24d8b79355ab7550f9, type: 3}
+      objectReference: {fileID: 4271905167138607669, guid: d2ea167a5d0427a469ab074c5f6bbe03, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[1].chunkPrefab
       value: 
-      objectReference: {fileID: 1002636177609005131, guid: 509973c146f45d443975e4ceda8b99af, type: 3}
+      objectReference: {fileID: 4271905167138607669, guid: 87b88f07949cd784789e3e8c6f5e5b6c, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[2].chunkPrefab
       value: 
-      objectReference: {fileID: 4719996267481638174, guid: 96ba6578ea4e81b4c811c738f3a0d275, type: 3}
+      objectReference: {fileID: 4271905167138607669, guid: 79b011a7f8bb4384abc0d84903788809, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[3].chunkPrefab
       value: 
-      objectReference: {fileID: 4271905167138607669, guid: b4ea18b6bf2400f4ea9613f65a35e0ea, type: 3}
+      objectReference: {fileID: 8046017033776796326, guid: c0c817ca666b2404b8d1abaee710f8ab, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[4].chunkPrefab
       value: 
@@ -2382,6 +2398,26 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 3282907106401455947, guid: 8c440c08df5832743bceeeffa8017404, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[0].chunkPrefab
+      value: 
+      objectReference: {fileID: 4271905167138607669, guid: 2c1da37534f877b40b5b334122dc0dba, type: 3}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[1].chunkPrefab
+      value: 
+      objectReference: {fileID: 8046017033776796326, guid: 773c9664d92e654419a5f0d63b0ba434, type: 3}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[2].chunkPrefab
+      value: 
+      objectReference: {fileID: 4719996267481638174, guid: f9ce36ebd9c60e74a805d19327dcd818, type: 3}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[3].chunkPrefab
+      value: 
+      objectReference: {fileID: 3060974823327112683, guid: b98ad4ad03518964980c480053db38f9, type: 3}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[4].chunkPrefab
+      value: 
+      objectReference: {fileID: 3034786918728524111, guid: b2c1c6bdfef3eed4b9d7229aad2944d8, type: 3}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[10].chunkPrefab
       value: 
       objectReference: {fileID: 4278198093373983698, guid: 7078df2843bd3f44d902889ac91863bf, type: 3}
@@ -2391,19 +2427,19 @@ PrefabInstance:
       objectReference: {fileID: 4278198093373983698, guid: 7078df2843bd3f44d902889ac91863bf, type: 3}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[0].weightedChance
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[1].weightedChance
-      value: 1
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[2].weightedChance
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[3].weightedChance
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[4].weightedChance
@@ -2431,19 +2467,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[0].weightedChance
-      value: 5
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[1].weightedChance
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[2].weightedChance
-      value: 3
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[3].weightedChance
-      value: 1
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[4].weightedChance
@@ -2468,6 +2504,26 @@ PrefabInstance:
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[1].weightedPrefabs.Array.data[9].weightedChance
       value: 8
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[0].weightedChance
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[1].weightedChance
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[2].weightedChance
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[3].weightedChance
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
+      propertyPath: weightedTypes.Array.data[2].weightedPrefabs.Array.data[4].weightedChance
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6472324298455590032, guid: 9dad72a6397c70e49a0c3c602f20fe4c, type: 3}
       propertyPath: weightedTypes.Array.data[0].weightedPrefabs.Array.data[10].weightedChance

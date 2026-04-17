@@ -15,8 +15,11 @@ public struct Biome
 public enum RoadType
 {
     Grass = 0,
-    Rocky = 1,
-    Cliffside = 2
+    Autumn = 1,
+    Cold = 2,
+    Cliffside = 3,
+    Rocky = 4,
+
 }
 public class ChunkDecorationSpawner : MonoBehaviour
 {

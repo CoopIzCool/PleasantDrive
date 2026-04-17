@@ -130,7 +130,7 @@ MonoBehaviour:
   drivingRotationSpeeds:
   - 2
   - 1
-  distanceToNextPoint: 5
+  distanceToNextPoint: 6
 --- !u!54 &2690369024246256557
 Rigidbody:
   m_ObjectHideFlags: 0

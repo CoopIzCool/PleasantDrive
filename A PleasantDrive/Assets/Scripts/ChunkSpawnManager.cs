@@ -63,6 +63,11 @@ public class ChunkSpawnManager : MonoBehaviour
 
     #region Decorum
     private ChunkDecorationSpawner decorationSpawner;
+    private RoadType currentBiome = RoadType.Grass;
+    private float xBiomeSeedA;
+    private float yBiomeSeedA;
+    private float xBiomeSeedB;
+    private float yBiomeSeedB;
     #endregion Decorum
 
     #region Despawning
@@ -94,12 +99,6 @@ public class ChunkSpawnManager : MonoBehaviour
     void Update()
     {
        
-        //DEBUG CODE ONLY
-        if(Input.GetKeyDown(KeyCode.P))
-        {
-            print("Space Pressed");
-            SpawnChunkPoint();
-        }
     }
 
     #region Set Up
@@ -139,6 +138,11 @@ public class ChunkSpawnManager : MonoBehaviour
         xRandomSeed = UnityEngine.Random.value * 1000000.0f;
         //print(xRandomSeed);
         yRandomSeed = UnityEngine.Random.value * 1000000.0f;
+        xBiomeSeedA = UnityEngine.Random.value * 1000000.0f;
+        yBiomeSeedA = UnityEngine.Random.value * 1000000.0f;
+
+        xBiomeSeedB = UnityEngine.Random.value * 1000000.0f;
+        yBiomeSeedB = UnityEngine.Random.value * 1000000.0f;
     }
 
     #endregion Set Up
@@ -180,7 +184,8 @@ public class ChunkSpawnManager : MonoBehaviour
 
         //Step 7: Add decorum to road chunk
         //Temporarily adding in set value to grass, update based on Perlin Noise? when ready
-        decorationSpawner.SpawnDecorum(RoadType.Grass, currentRoadChunk.chunkObject);
+        HandleBiomeGeneration();
+        decorationSpawner.SpawnDecorum(currentBiome, currentRoadChunk.chunkObject);
 
         //Step 8: Occasionally add in a car 
         if(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().roadType != RoadBiomeType.LeftTurn ||
@@ -273,12 +278,12 @@ public class ChunkSpawnManager : MonoBehaviour
         for(int i = 0; i <  currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints.Length; i++)
         {
             Vector3 spawnedRoadChunkMidPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].position;
-            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.6f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].rotation);
+            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.51f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].rotation);
             currentRoadChunk.totalKnotNum += 1;
         }
 
         Vector3 spawnedRoadChunkEndPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.position;
-        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.6f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.rotation);
+        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.51f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.rotation);
         //currentRoadChunk.totalKnotNum += 1;
 
         currentChunkQueue.Enqueue(currentRoadChunk);
@@ -293,7 +298,7 @@ public class ChunkSpawnManager : MonoBehaviour
         TestSpline.SetTangentMode(TangentMode.AutoSmooth);
         
     }
-    #endregion
+    
     //Theres a lot I can do here so I want to document it.
     /// 
     /// Goal: Create a immersive hill environment, to do so would require a string of consecutive inclines or declines
@@ -394,6 +399,67 @@ public class ChunkSpawnManager : MonoBehaviour
                 }
         }  
     }
+    #endregion
+
+    #region Decorum
+    private void HandleBiomeGeneration()
+    {
+        float randomBiomeValueA = Mathf.PerlinNoise(xBiomeSeedA,0);
+        print(randomBiomeValueA);
+        float randomBiomeValueB = Mathf.PerlinNoise(xBiomeSeedB, yBiomeSeedB);
+        int autumnWind = 0;
+        xBiomeSeedA += 0.025f;
+        xBiomeSeedB += 0.025f;
+        yBiomeSeedA += 0.025f;
+        yBiomeSeedB += 0.025f;
+        //Perhaps this statement will be edited in the future but for now a switch statement for each part and what the transition values look like for each one will suffice
+        switch (currentBiome)
+        {
+            case RoadType.Grass:
+                {
+                    if(randomBiomeValueA > 0.75f)
+                    {
+                        //print("Autumn Time! " + randomBiomeValueA);
+                        currentBiome = RoadType.Autumn;
+                    }
+                    else if(randomBiomeValueA < 0.25)
+                    {
+                        print("BRRRRRR");
+                        currentBiome = RoadType.Cold;
+                    }
+
+                }
+                break;
+
+            case RoadType.Autumn:
+                {
+                    autumnWind++;
+                    if (randomBiomeValueA < 0.27f)
+                    {
+                        //print("Autumn streak: " + autumnWind + " : " + randomBiomeValueA);
+                        autumnWind = 0;
+                        currentBiome = RoadType.Grass;
+                    }
+
+                }
+                break;
+
+            case RoadType.Cold:
+                {
+                    autumnWind++;
+                    if (randomBiomeValueA > 0.73f)
+                    {
+                        //print("Autumn streak: " + autumnWind + " : " + randomBiomeValueA);
+                        autumnWind = 0;
+                        currentBiome = RoadType.Grass;
+                    }
+
+                }
+                break;
+        }
+
+    }
+    #endregion
 
     public void PassedDespawnPoint()
     {
