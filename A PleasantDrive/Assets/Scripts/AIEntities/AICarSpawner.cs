@@ -5,7 +5,7 @@ using UnityEngine;
 public class AICarSpawner : MonoBehaviour
 {
     #region Fields
-    private static float AISPAWNCHANCE = 30;
+    private static float AISPAWNCHANCE = 10;
     [SerializeField] private GameObject[] carPrefabs;
     #endregion Fields
 
@@ -16,8 +16,8 @@ public class AICarSpawner : MonoBehaviour
         if (spawnOdds < 1.0f)
         {
             OtherCarDrivingScript newCar = Instantiate(carPrefabs[randomCarPrefabIndex], chunkData.endPoint.position, chunkData.gameObject.transform.rotation).GetComponent<OtherCarDrivingScript>();
+            newCar.transform.forward = chunkData.transform.right;
             newCar.SetCurrentRoadChunk(chunkData);
-            print("BeepBeep");
         }
     }
 }

@@ -74,8 +74,6 @@ public class ChunkSpawnManager : MonoBehaviour
     #region AI
     //Replace with prefab bank
     [Header("AI")]
-    [SerializeField] private GameObject aiCarPrefab;
-    [SerializeField] private float aiSpawnChance;
     private AICarSpawner carSpawner;
     #endregion AI
 
