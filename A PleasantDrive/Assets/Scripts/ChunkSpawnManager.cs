@@ -273,17 +273,26 @@ public class ChunkSpawnManager : MonoBehaviour
         }
     }
 
+    #region Spline Knots
     private void AddEndSplineKnotAndEnqueue(RoadChunkHolder currentRoadChunk)
     {
+        float elevatedNodePoint = 0.51f;
+
+        if(currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().roadType == RoadBiomeType.Incline ||
+            currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().roadType == RoadBiomeType.Decline)
+        {
+            elevatedNodePoint = 0.6f;
+        }
+
         for(int i = 0; i <  currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints.Length; i++)
         {
             Vector3 spawnedRoadChunkMidPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].position;
-            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, 0.51f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].rotation);
+            AddKnotToSpline(spawnedRoadChunkMidPos + new Vector3(0, elevatedNodePoint, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().midPoints[i].rotation);
             currentRoadChunk.totalKnotNum += 1;
         }
 
         Vector3 spawnedRoadChunkEndPos = currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.position;
-        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, 0.51f, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.rotation);
+        AddKnotToSpline(spawnedRoadChunkEndPos + new Vector3(0, elevatedNodePoint, 0), currentRoadChunk.chunkObject.GetComponent<RoadChunkData>().endPoint.rotation);
         //currentRoadChunk.totalKnotNum += 1;
 
         currentChunkQueue.Enqueue(currentRoadChunk);
@@ -298,7 +307,15 @@ public class ChunkSpawnManager : MonoBehaviour
         TestSpline.SetTangentMode(TangentMode.AutoSmooth);
         
     }
-    
+
+    private void AdjustKnotBeforeElevation()
+    {
+        BezierKnot lastKnot = TestSpline[TestSpline.Count - 1];
+        lastKnot.Position = lastKnot.Position + new float3(0, 0.1f, 0);
+    }
+
+    #endregion Spline Knots
+
     //Theres a lot I can do here so I want to document it.
     /// 
     /// Goal: Create a immersive hill environment, to do so would require a string of consecutive inclines or declines
@@ -352,7 +369,7 @@ public class ChunkSpawnManager : MonoBehaviour
                 {
                     if(perlinSample <= biomeSteak)
                     {
-                        biomeSteak *= UnityEngine.Random.Range(0.94f, 0.98f); 
+                        biomeSteak *= UnityEngine.Random.Range(0.95f, 0.99f); 
                         return prefabBank.GetMostRecentlyUsedChunkVariant();
                     }
                     else
@@ -367,7 +384,7 @@ public class ChunkSpawnManager : MonoBehaviour
                 {
                     if (perlinSample <= biomeSteak)
                     {
-                        biomeSteak *= UnityEngine.Random.Range(0.94f, 0.98f);
+                        biomeSteak *= UnityEngine.Random.Range(0.95f, 0.99f);
                         return prefabBank.GetMostRecentlyUsedChunkVariant();
                     }
                     else
@@ -405,7 +422,6 @@ public class ChunkSpawnManager : MonoBehaviour
     private void HandleBiomeGeneration()
     {
         float randomBiomeValueA = Mathf.PerlinNoise(xBiomeSeedA,0);
-        print(randomBiomeValueA);
         float randomBiomeValueB = Mathf.PerlinNoise(xBiomeSeedB, yBiomeSeedB);
         int autumnWind = 0;
         xBiomeSeedA += 0.025f;

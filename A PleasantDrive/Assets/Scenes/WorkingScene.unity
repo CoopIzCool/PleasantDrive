@@ -2230,7 +2230,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
       propertyPath: chunkCount
-      value: 50
+      value: 150
       objectReference: {fileID: 0}
     - target: {fileID: 7260237511528520778, guid: 54022aa8bf4583d4fa16bcfad7a7fe00, type: 3}
       propertyPath: aiCarPrefab

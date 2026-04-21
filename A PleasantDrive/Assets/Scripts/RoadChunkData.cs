@@ -23,11 +23,11 @@ public class RoadChunkData: MonoBehaviour
     }
     #endregion
 
-    public void Start()
+    public void Awake()
     {
         if(roadType == RoadBiomeType.LeftTurn || roadType == RoadBiomeType.RightTurn)
         {
-            turnSpacing = 3.0f;
+            turnSpacing = 2.0f;
         }
     }
 
