@@ -8,7 +8,16 @@ public class RadioStationData : MonoBehaviour
     private AudioSource audioSource;
     [SerializeField] private AudioClip[] serializedAudioList;
     private Queue<AudioClip> audioClips;
+
+    [SerializeField] private string stationName;
     #endregion Fields
+
+    #region Properties
+    public string StationName
+    {
+        get { return stationName; }
+    }
+    #endregion Properties
     // Start is called before the first frame update
     void Start()
     {
@@ -44,5 +53,10 @@ public class RadioStationData : MonoBehaviour
             StartCoroutine(RadioStationQueue());
         }
 
+    }
+
+    public string GetCurrentTrackName()
+    {
+        return audioSource.clip.name;
     }
 }
