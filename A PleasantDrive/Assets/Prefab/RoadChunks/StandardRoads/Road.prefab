@@ -97,7 +97,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 734eb262977b70247bff9cc921472efe, type: 2}
+  - {fileID: 2100000, guid: 777eccfa3b1a84a4b8159ec5791b395f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -323,6 +323,8 @@ MonoBehaviour:
   - {fileID: 469213975690291867}
   endPoint: {fileID: 8900444058394367179}
   splineKnots: 1
+  previousChunk: {fileID: 0}
+  roadType: 0
 --- !u!114 &5449533477296887472
 MonoBehaviour:
   m_ObjectHideFlags: 0
